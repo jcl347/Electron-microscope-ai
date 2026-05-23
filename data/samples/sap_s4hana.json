@@ -1,0 +1,58 @@
+{
+  "_comment": "Synthetic SAP S/4HANA extract. Field names mirror the standard MARA/KNA1/LFA1/VBAK/EKKO tables so a real OData feed can replace this file without touching code.",
+  "plants": [
+    {"WERKS": "P100", "NAME1": "Boston Fab", "LAND1": "US"},
+    {"WERKS": "P200", "NAME1": "Munich Assembly", "LAND1": "DE"}
+  ],
+  "materials": [
+    {"MATNR": "EM-SCOPE-001", "MAKTX": "Electron Microscope Column Assembly", "MEINS": "EA", "MATKL": "FINPROD", "STPRS": 248000.0, "WERKS": "P200"},
+    {"MATNR": "EM-LENS-010",  "MAKTX": "Magnetic Objective Lens",            "MEINS": "EA", "MATKL": "OPTICS",  "STPRS":  18500.0, "WERKS": "P200"},
+    {"MATNR": "EM-DET-020",   "MAKTX": "Secondary Electron Detector",         "MEINS": "EA", "MATKL": "ELEC",    "STPRS":  12200.0, "WERKS": "P200"},
+    {"MATNR": "EM-GUN-030",   "MAKTX": "Field Emission Electron Gun",         "MEINS": "EA", "MATKL": "VACUUM",  "STPRS":  64000.0, "WERKS": "P200"},
+    {"MATNR": "EM-CHAMB-040", "MAKTX": "Vacuum Sample Chamber",               "MEINS": "EA", "MATKL": "MECH",    "STPRS":  31000.0, "WERKS": "P200"},
+    {"MATNR": "RAW-AL-7075",  "MAKTX": "Aluminum 7075 Billet",                "MEINS": "KG", "MATKL": "RAW",     "STPRS":     38.0, "WERKS": "P100"}
+  ],
+  "customers": [
+    {"KUNNR": "CUS-1001", "NAME1": "MIT Materials Lab", "LAND1": "US", "BRSCH": "EDUCATION"},
+    {"KUNNR": "CUS-1002", "NAME1": "Fraunhofer IZM",     "LAND1": "DE", "BRSCH": "RESEARCH"}
+  ],
+  "suppliers": [
+    {"LIFNR": "SUP-7001", "NAME1": "Schott Glass GmbH",   "LAND1": "DE"},
+    {"LIFNR": "SUP-7002", "NAME1": "Edwards Vacuum Ltd",  "LAND1": "GB"}
+  ],
+  "sales_orders": [
+    {
+      "VBELN": "SO-50001", "AUART": "OR", "KUNNR": "CUS-1001",
+      "NETWR": 248000.0, "WAERK": "USD", "ERDAT": "2026-02-14",
+      "items": [
+        {"POSNR": "10", "MATNR": "EM-SCOPE-001", "KWMENG": 1}
+      ]
+    },
+    {
+      "VBELN": "SO-50002", "AUART": "OR", "KUNNR": "CUS-1002",
+      "NETWR": 496000.0, "WAERK": "USD", "ERDAT": "2026-03-02",
+      "items": [
+        {"POSNR": "10", "MATNR": "EM-SCOPE-001", "KWMENG": 2}
+      ]
+    }
+  ],
+  "purchase_orders": [
+    {
+      "EBELN": "PO-90001", "BSART": "NB", "LIFNR": "SUP-7001",
+      "NETWR": 37000.0,
+      "items": [{"EBELP": "10", "MATNR": "EM-LENS-010", "MENGE": 2}]
+    },
+    {
+      "EBELN": "PO-90002", "BSART": "NB", "LIFNR": "SUP-7002",
+      "NETWR": 128000.0,
+      "items": [{"EBELP": "10", "MATNR": "EM-GUN-030", "MENGE": 2}]
+    }
+  ],
+  "iso_tags": [
+    {"entity_type": "PurchaseOrder", "native_id": "PO-90001", "clause_uid": "iso9001:Clause:8.4",   "relation": "implements"},
+    {"entity_type": "PurchaseOrder", "native_id": "PO-90002", "clause_uid": "iso9001:Clause:8.4",   "relation": "implements"},
+    {"entity_type": "SalesOrder",    "native_id": "SO-50001", "clause_uid": "iso9001:Clause:8.2.3", "relation": "evidences"},
+    {"entity_type": "SalesOrder",    "native_id": "SO-50001", "clause_uid": "iso15288:Process:6.1.2", "relation": "implements"},
+    {"entity_type": "PurchaseOrder", "native_id": "PO-90001", "clause_uid": "iso15288:Process:6.1.1", "relation": "implements"}
+  ]
+}

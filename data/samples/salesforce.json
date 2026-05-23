@@ -1,0 +1,45 @@
+{
+  "_comment": "Synthetic Salesforce extract. Account ExternalId ERP_Customer_Id__c points at SAP KUNNR; opportunity line items reference ERP MATNRs so they federate cleanly.",
+  "accounts": [
+    {"Id": "0011A001", "Name": "MIT Materials Lab", "Industry": "Education",  "AnnualRevenue": 0,         "BillingCountry": "US", "ERP_Customer_Id__c": "CUS-1001"},
+    {"Id": "0011A002", "Name": "Fraunhofer IZM",     "Industry": "Research",   "AnnualRevenue": 95000000,  "BillingCountry": "DE", "ERP_Customer_Id__c": "CUS-1002"},
+    {"Id": "0011A003", "Name": "Argonne National Lab","Industry": "Government","AnnualRevenue": 0,         "BillingCountry": "US"}
+  ],
+  "contacts": [
+    {"Id": "0031C001", "Name": "Dr. Anya Sharma",    "Email": "anya@mit.edu",          "Title": "Principal Investigator", "AccountId": "0011A001"},
+    {"Id": "0031C002", "Name": "Prof. Hans Becker",  "Email": "becker@izm.fraunhofer.de","Title": "Group Lead",            "AccountId": "0011A002"}
+  ],
+  "opportunities": [
+    {
+      "Id": "0061O001", "Name": "MIT — Tier-3 Electron Microscope",
+      "StageName": "Closed Won", "Amount": 248000.0, "CloseDate": "2026-02-13",
+      "AccountId": "0011A001",
+      "line_items": [{"ERP_Material__c": "EM-SCOPE-001", "Quantity": 1, "UnitPrice": 248000.0}]
+    },
+    {
+      "Id": "0061O002", "Name": "Fraunhofer — Twin EM Order",
+      "StageName": "Closed Won", "Amount": 496000.0, "CloseDate": "2026-03-01",
+      "AccountId": "0011A002",
+      "line_items": [{"ERP_Material__c": "EM-SCOPE-001", "Quantity": 2, "UnitPrice": 248000.0}]
+    },
+    {
+      "Id": "0061O003", "Name": "Argonne — RFI on next-gen detector",
+      "StageName": "Qualification", "Amount": 130000.0, "CloseDate": "2026-08-15",
+      "AccountId": "0011A003",
+      "line_items": [{"ERP_Material__c": "EM-DET-020", "Quantity": 5, "UnitPrice": 26000.0}]
+    }
+  ],
+  "cases": [
+    {"Id": "5001K001", "Subject": "Image noise above spec at high mag", "Origin": "Phone", "Priority": "High",   "Status": "Closed", "AccountId": "0011A001"},
+    {"Id": "5001K002", "Subject": "Chamber roughing pump squeal",       "Origin": "Web",   "Priority": "Medium", "Status": "Open",   "AccountId": "0011A002"}
+  ],
+  "iso_tags": [
+    {"entity_type": "Opportunity",   "native_id": "0061O001", "clause_uid": "iso9001:Clause:8.2",    "relation": "implements"},
+    {"entity_type": "Opportunity",   "native_id": "0061O002", "clause_uid": "iso9001:Clause:8.2",    "relation": "implements"},
+    {"entity_type": "Opportunity",   "native_id": "0061O003", "clause_uid": "iso15288:Process:6.4.1","relation": "implements"},
+    {"entity_type": "Opportunity",   "native_id": "0061O001", "clause_uid": "iso15288:Process:6.4.2","relation": "implements"},
+    {"entity_type": "NonConformance","native_id": "5001K001", "clause_uid": "iso9001:Clause:9.1.2",  "relation": "evidences"},
+    {"entity_type": "NonConformance","native_id": "5001K001", "clause_uid": "iso9001:Clause:10.2",   "relation": "evidences"},
+    {"entity_type": "NonConformance","native_id": "5001K002", "clause_uid": "iso9001:Clause:9.1.2",  "relation": "evidences"}
+  ]
+}

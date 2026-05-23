@@ -1,0 +1,115 @@
+{
+  "_comment": "Synthetic PTC Arena extract. Item numbers intentionally match SAP MATNR so the identity resolver can stitch the two systems.",
+  "items": [
+    {"number": "EM-SCOPE-001", "name": "Electron Microscope Column Assembly", "revision": "C", "lifecycle_phase": "Production", "category": "Assembly", "ekg_type": "Product"},
+    {"number": "EM-LENS-010",  "name": "Magnetic Objective Lens",            "revision": "B", "lifecycle_phase": "Production", "category": "Component", "ekg_type": "Part"},
+    {"number": "EM-DET-020",   "name": "Secondary Electron Detector",         "revision": "A", "lifecycle_phase": "Pilot",       "category": "Component", "ekg_type": "Part"},
+    {"number": "EM-GUN-030",   "name": "Field Emission Electron Gun",         "revision": "D", "lifecycle_phase": "Production", "category": "Component", "ekg_type": "Part"},
+    {"number": "EM-CHAMB-040", "name": "Vacuum Sample Chamber",               "revision": "B", "lifecycle_phase": "Production", "category": "Component", "ekg_type": "Part"}
+  ],
+  "boms": [
+    {
+      "id": "BOM-EM-SCOPE-001-C",
+      "parent_number": "EM-SCOPE-001",
+      "revision": "C",
+      "lines": [
+        {"child_number": "EM-LENS-010",  "quantity": 1, "reference_designator": "LENS-1"},
+        {"child_number": "EM-DET-020",   "quantity": 2, "reference_designator": "DET-1,DET-2"},
+        {"child_number": "EM-GUN-030",   "quantity": 1, "reference_designator": "GUN-1"},
+        {"child_number": "EM-CHAMB-040", "quantity": 1, "reference_designator": "CHMB-1"}
+      ]
+    }
+  ],
+  "change_orders": [
+    {
+      "number": "ECO-2026-014",
+      "title": "Improve detector signal-to-noise ratio",
+      "status": "Implemented",
+      "reason": "Field complaint, low SNR at high magnification",
+      "affected_items": ["EM-DET-020"],
+      "approver": "k.jensen"
+    },
+    {
+      "number": "ECO-2026-022",
+      "title": "Switch lens supplier to Schott",
+      "status": "InReview",
+      "reason": "Cost reduction & lead-time",
+      "affected_items": ["EM-LENS-010"],
+      "approver": "m.alvarez"
+    }
+  ],
+  "requirements": [
+    {"id": "REQ-STK-001", "title": "Sub-nanometer resolution at 30 kV",        "kind": "Stakeholder", "priority": "High", "text": "The system shall achieve <= 0.8 nm resolution at 30 kV accelerating voltage."},
+    {"id": "REQ-STK-002", "title": "Chamber vacuum 1e-7 Torr",                  "kind": "Stakeholder", "priority": "High", "text": "Sample chamber shall maintain <= 1e-7 Torr during imaging."},
+    {"id": "REQ-SYS-101", "title": "Electron beam current stability <= 0.5%",   "kind": "System",      "priority": "High", "derived_from": ["REQ-STK-001"], "text": "Beam current variation shall not exceed 0.5% RMS over 1 hour."},
+    {"id": "REQ-SYS-102", "title": "Detector linearity over 6 decades",         "kind": "System",      "priority": "Medium", "derived_from": ["REQ-STK-001"], "text": "Secondary electron detector shall remain linear over 6 decades of intensity."},
+    {"id": "REQ-SYS-103", "title": "Chamber leak rate <= 1e-9 mbar·L/s",        "kind": "System",      "priority": "High", "derived_from": ["REQ-STK-002"]}
+  ],
+  "functions": [
+    {"id": "FUN-EMIT",     "name": "Emit and focus electron beam",            "satisfies": ["REQ-STK-001", "REQ-SYS-101"]},
+    {"id": "FUN-DETECT",   "name": "Detect secondary electrons",              "satisfies": ["REQ-SYS-102"]},
+    {"id": "FUN-VACUUM",   "name": "Maintain sample-chamber vacuum",          "satisfies": ["REQ-STK-002", "REQ-SYS-103"]},
+    {"id": "FUN-IMAGE",    "name": "Form digital image of specimen",          "satisfies": ["REQ-STK-001"]}
+  ],
+  "logical_elements": [
+    {"id": "LE-COLUMN",   "name": "Electron Optical Column", "realizes": ["FUN-EMIT", "FUN-IMAGE"],
+      "allocated_to_parts": ["EM-GUN-030", "EM-LENS-010"]},
+    {"id": "LE-DETSTACK", "name": "Detection Stack",          "realizes": ["FUN-DETECT"],
+      "allocated_to_parts": ["EM-DET-020"]},
+    {"id": "LE-VACSYS",   "name": "Vacuum Subsystem",         "realizes": ["FUN-VACUUM"],
+      "allocated_to_parts": ["EM-CHAMB-040"]}
+  ],
+  "product_development_processes": [
+    {
+      "id": "PDP-EM-SCOPE",
+      "name": "Electron Microscope Product Development",
+      "methodology": "Stage-Gate aligned with ISO 15288",
+      "steps": [
+        {"id": "PDP-STEP-01", "name": "Mission analysis & opportunity capture", "phase": "Concept",     "implements_iso15288": ["6.4.1"]},
+        {"id": "PDP-STEP-02", "name": "Stakeholder needs definition",            "phase": "Concept",     "implements_iso15288": ["6.4.2"]},
+        {"id": "PDP-STEP-03", "name": "System requirements definition",          "phase": "Definition",  "implements_iso15288": ["6.4.3"]},
+        {"id": "PDP-STEP-04", "name": "Architecture & design definition",        "phase": "Design",      "implements_iso15288": ["6.4.4", "6.4.5"]},
+        {"id": "PDP-STEP-05", "name": "Implementation (manufacturing release)",  "phase": "Build",       "implements_iso15288": ["6.4.7"]},
+        {"id": "PDP-STEP-06", "name": "Verification & validation",               "phase": "Verify",      "implements_iso15288": ["6.4.9", "6.4.11"]},
+        {"id": "PDP-STEP-07", "name": "Transition to operations & support",      "phase": "Sustain",     "implements_iso15288": ["6.4.10", "6.4.13"]}
+      ],
+      "gates": [
+        {"id": "GATE-G1", "name": "Concept Review",     "decision": "Pass"},
+        {"id": "GATE-G2", "name": "Design Review",      "decision": "Pass"},
+        {"id": "GATE-G3", "name": "Production Release", "decision": "Pass"}
+      ]
+    }
+  ],
+  "verification_events": [
+    {"id": "VER-001", "name": "Resolution test at 30 kV (USAF target)", "method": "Imaging test",  "result": "Pass — 0.74 nm", "date": "2026-04-12", "verifies_requirements": ["REQ-STK-001", "REQ-SYS-101"]},
+    {"id": "VER-002", "name": "Detector linearity sweep",                "method": "Photodiode reference", "result": "Pass",      "date": "2026-04-14", "verifies_requirements": ["REQ-SYS-102"]},
+    {"id": "VER-003", "name": "Helium leak test on chamber",            "method": "He mass-spec",   "result": "Pass — 4e-10 mbar·L/s", "date": "2026-04-15", "verifies_requirements": ["REQ-SYS-103"]}
+  ],
+  "validation_events": [
+    {"id": "VAL-001", "name": "MIT customer-site acceptance test", "method": "Field acceptance",  "result": "Accepted", "validates_requirements": ["REQ-STK-001", "REQ-STK-002"]}
+  ],
+  "certification_events": [
+    {"id": "CERT-CE-001", "name": "CE marking — Low Voltage Directive", "authority": "TÜV SÜD", "standard": "EN 61010-1",  "certificate_no": "TUV-2026-EM-001",  "valid_until": "2031-04-30", "certifies_products": ["EM-SCOPE-001"]},
+    {"id": "CERT-ISO-001","name": "ISO 9001:2015 product registration", "authority": "DNV",      "standard": "ISO 9001:2015","certificate_no": "DNV-2026-Q-118",   "valid_until": "2029-04-30", "certifies_products": ["EM-SCOPE-001"]}
+  ],
+  "iso_tags": [
+    {"entity_type": "ChangeOrder", "native_id": "ECO-2026-014", "clause_uid": "iso9001:Clause:8.3.6",  "relation": "implements"},
+    {"entity_type": "ChangeOrder", "native_id": "ECO-2026-022", "clause_uid": "iso9001:Clause:8.3.6",  "relation": "implements"},
+    {"entity_type": "Requirement", "native_id": "REQ-STK-001",  "clause_uid": "iso9001:Clause:8.3.3",  "relation": "evidences"},
+    {"entity_type": "Requirement", "native_id": "REQ-SYS-101",  "clause_uid": "iso9001:Clause:8.3.4",  "relation": "evidences"},
+    {"entity_type": "Requirement", "native_id": "REQ-STK-001",  "clause_uid": "iso15288:Process:6.4.2","relation": "evidences"},
+    {"entity_type": "Requirement", "native_id": "REQ-SYS-101",  "clause_uid": "iso15288:Process:6.4.3","relation": "evidences"},
+    {"entity_type": "Requirement", "native_id": "REQ-SYS-102",  "clause_uid": "iso15288:Process:6.4.3","relation": "evidences"},
+    {"entity_type": "Requirement", "native_id": "REQ-SYS-103",  "clause_uid": "iso15288:Process:6.4.3","relation": "evidences"},
+    {"entity_type": "VerificationEvent","native_id": "VER-001", "clause_uid": "iso15288:Process:6.4.9","relation": "evidences"},
+    {"entity_type": "VerificationEvent","native_id": "VER-002", "clause_uid": "iso15288:Process:6.4.9","relation": "evidences"},
+    {"entity_type": "VerificationEvent","native_id": "VER-003", "clause_uid": "iso15288:Process:6.4.9","relation": "evidences"},
+    {"entity_type": "VerificationEvent","native_id": "VER-001", "clause_uid": "iso9001:Clause:8.3.4",  "relation": "evidences"},
+    {"entity_type": "ValidationEvent",  "native_id": "VAL-001", "clause_uid": "iso15288:Process:6.4.11","relation": "evidences"},
+    {"entity_type": "ValidationEvent",  "native_id": "VAL-001", "clause_uid": "iso9001:Clause:8.6",     "relation": "evidences"},
+    {"entity_type": "CertificationEvent","native_id": "CERT-CE-001", "clause_uid": "iso9001:Clause:8.6", "relation": "evidences"},
+    {"entity_type": "CertificationEvent","native_id": "CERT-ISO-001","clause_uid": "iso9001:Clause:4.4","relation": "evidences"},
+    {"entity_type": "ProductDevelopmentProcess","native_id": "PDP-EM-SCOPE", "clause_uid": "iso9001:Clause:8.3.2", "relation": "implements"},
+    {"entity_type": "ProductDevelopmentProcess","native_id": "PDP-EM-SCOPE", "clause_uid": "iso15288:Process:6.2.1","relation": "implements"}
+  ]
+}

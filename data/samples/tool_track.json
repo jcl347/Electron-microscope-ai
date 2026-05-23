@@ -1,0 +1,66 @@
+{
+  "_comment": "Synthetic ToolTrack MES extract. Work orders link upstream to SAP sales orders and produce the same parts used in the PLM BOM.",
+  "machines": [
+    {"id": "CNC-01", "name": "Mazak Integrex i-200", "kind": "CNC mill-turn",        "calibration_due": "2026-09-30", "site": "P100"},
+    {"id": "EBM-02", "name": "Allectra EBM-200",      "kind": "E-beam welder",       "calibration_due": "2026-07-15", "site": "P200"},
+    {"id": "CMM-03", "name": "Zeiss Prismo Ultra",    "kind": "Coordinate measuring machine", "calibration_due": "2026-06-12", "site": "P200"},
+    {"id": "VAC-04", "name": "Edwards leak detector", "kind": "Helium leak detector","calibration_due": "2026-05-30", "site": "P200"}
+  ],
+  "work_orders": [
+    {
+      "id": "WO-30001", "status": "Released", "qty": 1,
+      "part_number": "EM-SCOPE-001",
+      "planned_start": "2026-03-10", "planned_end": "2026-04-20",
+      "fulfills_sales_order": "SO-50001",
+      "manufacturing_steps": [
+        {"id": "MS-30001-010", "name": "Pre-clean chamber components", "op_no": 10, "std_minutes": 90,  "machine": "CNC-01", "operator": "tech.lee"},
+        {"id": "MS-30001-020", "name": "Electron-beam weld vacuum chamber", "op_no": 20, "std_minutes": 240, "machine": "EBM-02", "operator": "tech.lee"},
+        {"id": "MS-30001-030", "name": "CMM dimensional inspection", "op_no": 30, "std_minutes": 120, "machine": "CMM-03", "operator": "qa.patel"},
+        {"id": "MS-30001-040", "name": "Helium leak test",            "op_no": 40, "std_minutes": 60,  "machine": "VAC-04", "operator": "qa.patel"},
+        {"id": "MS-30001-050", "name": "Final integration & test",    "op_no": 50, "std_minutes": 480, "machine": "EBM-02", "operator": "tech.mueller"}
+      ]
+    },
+    {
+      "id": "WO-30002", "status": "Released", "qty": 2,
+      "part_number": "EM-SCOPE-001",
+      "planned_start": "2026-04-01", "planned_end": "2026-05-15",
+      "fulfills_sales_order": "SO-50002",
+      "manufacturing_steps": [
+        {"id": "MS-30002-010", "name": "Pre-clean chamber components", "op_no": 10, "std_minutes": 90,  "machine": "CNC-01", "operator": "tech.lee"},
+        {"id": "MS-30002-020", "name": "Electron-beam weld vacuum chamber", "op_no": 20, "std_minutes": 240, "machine": "EBM-02", "operator": "tech.mueller"},
+        {"id": "MS-30002-030", "name": "CMM dimensional inspection", "op_no": 30, "std_minutes": 120, "machine": "CMM-03", "operator": "qa.patel"}
+      ]
+    }
+  ],
+  "lots": [
+    {"id": "LOT-A001", "work_order": "WO-30001", "qty": 1, "produced_on": "2026-04-18"},
+    {"id": "LOT-A002", "work_order": "WO-30002", "qty": 2, "produced_on": "2026-05-12"}
+  ],
+  "inspections": [
+    {"id": "INS-9001", "name": "CMM dimensional check",   "result": "Pass", "lot": "LOT-A001", "inspector": "qa.patel", "measurement": "100.02 mm", "spec": "100 ± 0.05 mm"},
+    {"id": "INS-9002", "name": "Helium leak test",        "result": "Pass", "lot": "LOT-A001", "inspector": "qa.patel", "measurement": "3.8e-10 mbar·L/s", "spec": "<= 1e-9 mbar·L/s"},
+    {"id": "INS-9003", "name": "Final functional test",   "result": "Pass", "lot": "LOT-A001", "inspector": "tech.mueller"},
+    {"id": "INS-9004", "name": "CMM dimensional check",   "result": "Fail", "lot": "LOT-A002", "inspector": "qa.patel", "measurement": "100.12 mm", "spec": "100 ± 0.05 mm"}
+  ],
+  "non_conformances": [
+    {"id": "NCR-2026-007", "title": "Chamber out-of-tolerance flatness", "severity": "Major", "disposition": "Rework", "lot": "LOT-A002"}
+  ],
+  "iso_tags": [
+    {"entity_type": "WorkOrder",          "native_id": "WO-30001",       "clause_uid": "iso9001:Clause:8.5.1", "relation": "implements"},
+    {"entity_type": "WorkOrder",          "native_id": "WO-30002",       "clause_uid": "iso9001:Clause:8.5.1", "relation": "implements"},
+    {"entity_type": "ManufacturingStep",  "native_id": "MS-30001-030",   "clause_uid": "iso9001:Clause:7.1.5", "relation": "evidences"},
+    {"entity_type": "ManufacturingStep",  "native_id": "MS-30001-040",   "clause_uid": "iso9001:Clause:7.1.5", "relation": "evidences"},
+    {"entity_type": "Inspection",         "native_id": "INS-9001",       "clause_uid": "iso9001:Clause:8.6",   "relation": "evidences"},
+    {"entity_type": "Inspection",         "native_id": "INS-9002",       "clause_uid": "iso9001:Clause:8.6",   "relation": "evidences"},
+    {"entity_type": "Inspection",         "native_id": "INS-9003",       "clause_uid": "iso9001:Clause:8.6",   "relation": "evidences"},
+    {"entity_type": "Inspection",         "native_id": "INS-9004",       "clause_uid": "iso9001:Clause:8.6",   "relation": "evidences"},
+    {"entity_type": "NonConformance",     "native_id": "NCR-2026-007",   "clause_uid": "iso9001:Clause:8.7",   "relation": "evidences"},
+    {"entity_type": "NonConformance",     "native_id": "NCR-2026-007",   "clause_uid": "iso9001:Clause:10.2",  "relation": "evidences"},
+    {"entity_type": "Lot",                "native_id": "LOT-A001",       "clause_uid": "iso9001:Clause:8.5.2", "relation": "evidences"},
+    {"entity_type": "Lot",                "native_id": "LOT-A002",       "clause_uid": "iso9001:Clause:8.5.2", "relation": "evidences"},
+    {"entity_type": "WorkOrder",          "native_id": "WO-30001",       "clause_uid": "iso15288:Process:6.4.7","relation": "implements"},
+    {"entity_type": "WorkOrder",          "native_id": "WO-30002",       "clause_uid": "iso15288:Process:6.4.7","relation": "implements"},
+    {"entity_type": "Inspection",         "native_id": "INS-9001",       "clause_uid": "iso15288:Process:6.4.9","relation": "evidences"},
+    {"entity_type": "Inspection",         "native_id": "INS-9002",       "clause_uid": "iso15288:Process:6.4.9","relation": "evidences"}
+  ]
+}
